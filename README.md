@@ -55,6 +55,54 @@ echo 'export ANTHROPIC_BASE_URL=http://localhost:9999/anthropic' >> ~/.zshrc
 echo 'export ANTHROPIC_AUTH_TOKEN=meself-walk-valdez-backfire' >> ~/.zshrc
 ```
 
+### Example: full Claude Code setup from scratch
+
+```bash
+# 1. Install Claude Code (if not already installed)
+npm install -g @anthropic-ai/claude-code
+
+# 2. Set environment variables for this session
+export ANTHROPIC_BASE_URL=http://localhost:9999/anthropic
+export ANTHROPIC_AUTH_TOKEN=meself-walk-valdez-backfire
+
+# 3. Navigate to a project directory (Claude Code works best in a project root)
+cd ~/my-project
+
+# 4. Launch Claude Code
+claude
+
+# 5. (Optional) Select your preferred model inside Claude Code
+#    Type /model and pick from the available models.
+#    The bridge maps Claude Code's model names to your OpenWebUI catalog
+#    via models.yaml. For example:
+#      "claude-sonnet-4-6" → "protected.Claude Sonnet 4.6"
+#      "claude-opus-4-6"   → "protected.Claude Opus 4.6"
+#      "claude-haiku-4-5"  → "protected.Claude-Haiku-4.5"
+```
+
+### Persistent configuration (recommended)
+
+To avoid setting environment variables every time, add them to your shell profile:
+
+```bash
+# For zsh (default on macOS)
+cat >> ~/.zshrc << 'EOF'
+# OpenWebUI Bridge for Claude Code
+export ANTHROPIC_BASE_URL=http://localhost:9999/anthropic
+export ANTHROPIC_AUTH_TOKEN=meself-walk-valdez-backfire
+EOF
+
+# For bash
+cat >> ~/.bashrc << 'EOF'
+# OpenWebUI Bridge for Claude Code
+export ANTHROPIC_BASE_URL=http://localhost:9999/anthropic
+export ANTHROPIC_AUTH_TOKEN=meself-walk-valdez-backfire
+EOF
+```
+
+Then open a new terminal (or `source ~/.zshrc`) and `claude` will work
+automatically through the bridge.
+
 ## Adapters
 
 | Tool | Endpoint | Status |
