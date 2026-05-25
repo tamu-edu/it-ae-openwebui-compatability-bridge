@@ -1,0 +1,89 @@
+# Model alias map. Maps the model name an AI tool sends -> OpenWebUI model ID.
+#
+# When a request arrives with `model: <key>`, the bridge rewrites it to the
+# corresponding `<value>` before calling OpenWebUI. If no key matches, the
+# bridge falls back to OPENWEBUI_MODEL from your .env file.
+#
+# Common OpenWebUI deployments (especially those backed by LiteLLM) use the
+# `protected.<Display Name>` pattern for model IDs. The aliases below cover
+# common model names sent by Claude Code, Cursor, and other AI tools.
+#
+# To see your instance's model IDs:
+#   curl -s $OPENWEBUI_BASE_URL/api/models -H "Authorization: Bearer $OPENWEBUI_TOKEN" | python3 -m json.tool
+#
+# Edit the values (right side) to match your catalog. Remove or comment out
+# any models your instance doesn't have.
+
+aliases:
+  # ---------- Claude Code (Anthropic Messages) ----------
+  claude-haiku-4-5:                      "protected.Claude-Haiku-4.5"
+  claude-haiku-4-5-latest:               "protected.Claude-Haiku-4.5"
+  claude-haiku-4-5-20251001:             "protected.Claude-Haiku-4.5"
+
+  # Sonnet line
+  claude-sonnet-4-6:                     "protected.Claude Sonnet 4.6"
+  claude-sonnet-4-6-latest:              "protected.Claude Sonnet 4.6"
+  claude-sonnet-4-5:                     "protected.Claude Sonnet 4.5"
+  claude-sonnet-4-5-latest:              "protected.Claude Sonnet 4.5"
+  claude-sonnet-4-5-20250929:            "protected.Claude Sonnet 4.5"
+  claude-sonnet-4:                       "protected.Claude Sonnet 4"
+  claude-sonnet-4-latest:                "protected.Claude Sonnet 4"
+
+  # Opus line (older)
+  claude-opus-4-6:                       "protected.Claude Opus 4.6"
+  claude-opus-4-6-latest:                "protected.Claude Opus 4.6"
+  claude-opus-4-5:                       "protected.Claude Opus 4.5"
+  claude-opus-4-5-latest:                "protected.Claude Opus 4.5"
+  claude-opus-4-1:                       "protected.Claude Opus 4.1"
+  claude-opus-4-1-latest:                "protected.Claude Opus 4.1"
+
+  # Claude 3.x family
+  claude-3-7-sonnet:                     "protected.Claude 3.7 Sonnet"
+  claude-3-7-sonnet-latest:              "protected.Claude 3.7 Sonnet"
+  claude-3-7-sonnet-20250219:            "protected.Claude 3.7 Sonnet"
+  claude-3-5-sonnet:                     "protected.Claude 3.5 Sonnet"
+  claude-3-5-sonnet-latest:              "protected.Claude 3.5 Sonnet"
+  claude-3-5-sonnet-20241022:            "protected.Claude 3.5 Sonnet"
+  claude-3-5-sonnet-20240620:            "protected.Claude 3.5 Sonnet"
+  claude-3-5-haiku:                      "protected.Claude 3.5 Haiku"
+  claude-3-5-haiku-latest:               "protected.Claude 3.5 Haiku"
+  claude-3-5-haiku-20241022:             "protected.Claude 3.5 Haiku"
+
+  # ---------- Cursor / OpenAI-compatible tools (future /openai adapter) ----------
+  # GPT-5 family
+  gpt-5:                                 "protected.gpt-5"
+  gpt-5-mini:                            "protected.gpt-5-mini"
+  gpt-5-nano:                            "protected.gpt-5-nano"
+  gpt-5.1:                               "protected.gpt-5.1"
+  gpt-5.2:                               "protected.gpt-5.2"
+  gpt-5.4:                               "protected.gpt-5.4"
+  gpt-5.4-mini:                          "protected.gpt-5.4-mini"
+  gpt-5.4-nano:                          "protected.gpt-5.4-nano"
+  gpt-5.5:                               "protected.gpt-5.5"
+
+  # GPT-4 family
+  gpt-4o:                                "protected.gpt-4o"
+  gpt-4.1:                               "protected.gpt-4.1"
+  gpt-4.1-mini:                          "protected.gpt-4.1-mini"
+  gpt-4.1-nano:                          "protected.gpt-4.1-nano"
+
+  # Reasoning (o-series)
+  o3:                                    "protected.o3"
+  o3-mini:                               "protected.o3-mini"
+  o4-mini:                               "protected.o4-mini"
+
+  # Gemini
+  gemini-2.5-pro:                        "protected.gemini-2.5-pro"
+  gemini-2.5-flash:                      "protected.gemini-2.5-flash"
+  gemini-2.5-flash-lite:                 "protected.gemini-2.5-flash-lite"
+  gemini-2.0-flash:                      "protected.gemini-2.0-flash"
+  gemini-2.0-flash-lite:                 "protected.gemini-2.0-flash-lite"
+
+  # Open-weights
+  llama3.2:                              "protected.llama3.2"
+  gemma-4-31B-it:                        "protected.gemma-4-31B-it"
+  gpt-oss-120b:                          "protected.gpt-oss-120b"
+
+  # Embeddings (if a tool requests them via the same model param)
+  text-embedding-3-small:                "protected.text-embedding-3-small"
+  embeddinggemma-300m:                   "protected.embeddinggemma-300m"

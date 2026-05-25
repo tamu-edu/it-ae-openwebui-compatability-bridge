@@ -1,0 +1,23 @@
+services:
+  bridge:
+    build: .
+    image: ghcr.io/tamu-edu/it-ae-openwebui-compatability-bridge:0.1.0
+    container_name: openwebui-compat-bridge
+    restart: unless-stopped
+    ports:
+      - "${BRIDGE_PORT:-9999}:8080"
+    environment:
+      OPENWEBUI_BASE_URL: ${OPENWEBUI_BASE_URL}
+      OPENWEBUI_TOKEN: ${OPENWEBUI_TOKEN}
+      OPENWEBUI_MODEL: ${OPENWEBUI_MODEL:-}
+      OPENWEBUI_MODELS_FILE: /app/models.yaml
+      BRIDGE_LOG_LEVEL: ${BRIDGE_LOG_LEVEL:-info}
+      BRIDGE_REQUEST_TIMEOUT_S: ${BRIDGE_REQUEST_TIMEOUT_S:-600}
+      BRIDGE_SHARED_SECRET: ${BRIDGE_SHARED_SECRET:-}
+    volumes:
+      - ./models.yaml:/app/models.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://localhost:8080/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
