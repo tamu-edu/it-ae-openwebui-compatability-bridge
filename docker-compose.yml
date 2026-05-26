@@ -1,7 +1,7 @@
 services:
   bridge:
     build: .
-    image: ghcr.io/tamu-edu/it-ae-openwebui-compatability-bridge:0.1.0
+    image: ghcr.io/tamu-edu/it-ae-openwebui-compatability-bridge:latest
     container_name: openwebui-compat-bridge
     restart: unless-stopped
     ports:
